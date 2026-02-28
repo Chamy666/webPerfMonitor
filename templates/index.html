@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% block title %}任务列表 - 网站监控{% endblock %}
+{% block page_title %}监控任务列表{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- 统计卡片 -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card primary h-100">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">总任务数</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ tasks|length }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="bi bi-list-task fa-2x text-gray-300" style="font-size: 2rem; color: #dddfeb;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card success h-100">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">运行中</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ tasks|selectattr('enabled')|list|length }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="bi bi-play-circle fa-2x text-gray-300" style="font-size: 2rem; color: #dddfeb;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card danger h-100">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">已禁用</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ tasks|selectattr('enabled', 'false')|list|length }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="bi bi-pause-circle fa-2x text-gray-300" style="font-size: 2rem; color: #dddfeb;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card warning h-100">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">登录任务</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ tasks|selectattr('task_type', 'equalto', 'login')|list|length }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="bi bi-lock fa-2x text-gray-300" style="font-size: 2rem; color: #dddfeb;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 任务列表 -->
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-list-ul"></i> 任务列表</span>
+        <a href="/task/add" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-circle"></i> 添加任务
+        </a>
+    </div>
+    <div class="card-body">
+        {% if tasks %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>任务名称</th>
+                        <th>URL</th>
+                        <th>类型</th>
+                        <th>调度</th>
+                        <th>状态</th>
+                        <th>成功率 (24h)</th>
+                        <th>平均响应</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for task in tasks %}
+                    <tr>
+                        <td>
+                            <a href="/task/{{ task.id }}" class="text-decoration-none">
+                                <strong>{{ task.name }}</strong>
+                            </a>
+                        </td>
+                        <td>
+                            <code class="text-truncate d-inline-block" style="max-width: 200px;" title="{{ task.url }}">
+                                {{ task.url[:50] }}{{ '...' if task.url|length > 50 else '' }}
+                            </code>
+                        </td>
+                        <td>
+                            {% if task.task_type == 'login' %}
+                                <span class="badge bg-info"><i class="bi bi-lock"></i> 登录</span>
+                            {% else %}
+                                <span class="badge bg-secondary"><i class="bi bi-globe"></i> 公开</span>
+                            {% endif %}
+                        </td>
+                        <td><code>{{ task.schedule }}</code></td>
+                        <td>
+                            {% if task.enabled %}
+                                <span class="status-badge status-success"><i class="bi bi-check-circle"></i> 启用</span>
+                            {% else %}
+                                <span class="status-badge status-timeout"><i class="bi bi-pause-circle"></i> 禁用</span>
+                            {% endif %}
+                        </td>
+                        <td id="stats-{{ task.id }}">
+                            <span class="spinner-border spinner-border-sm" role="status"></span>
+                        </td>
+                        <td id="response-{{ task.id }}">-</td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-primary action-btn" onclick="runTask({{ task.id }})" title="手动执行">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                                <a href="/task/{{ task.id }}" class="btn btn-outline-info action-btn" title="详情">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="/task/{{ task.id }}/edit" class="btn btn-outline-warning action-btn" title="编辑">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <form action="/task/{{ task.id }}/toggle" method="POST" style="display: inline;">
+                                    <button type="submit" class="btn btn-outline-{{ 'warning' if task.enabled else 'success' }} action-btn" title="{{ '禁用' if task.enabled else '启用' }}">
+                                        <i class="bi bi-{{ 'pause' if task.enabled else 'play' }}"></i>
+                                    </button>
+                                </form>
+                                <form action="/task/{{ task.id }}/delete" method="POST" style="display: inline;" onsubmit="return confirm('确定删除任务 {{ task.name }} 吗？')">
+                                    <button type="submit" class="btn btn-outline-danger action-btn" title="删除">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-inbox" style="font-size: 4rem; color: #dddfeb;"></i>
+            <h5 class="mt-3 text-muted">暂无监控任务</h5>
+            <p class="text-muted">点击上方「添加任务」按钮创建第一个监控任务</p>
+            <a href="/task/add" class="btn btn-primary mt-2">
+                <i class="bi bi-plus-circle"></i> 添加任务
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// 加载统计数据
+document.addEventListener('DOMContentLoaded', function() {
+    {% for task in tasks %}
+    fetch('/api/task/{{ task.id }}/stats?hours=24')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('stats-{{ task.id }}').innerHTML =
+                `<span class="status-badge status-${data.success_rate >= 90 ? 'success' : data.success_rate >= 50 ? 'warning' : 'failed'}">${data.success_rate}%</span>`;
+            document.getElementById('response-{{ task.id }}').textContent =
+                data.avg_response_time ? data.avg_response_time + 's' : '-';
+        })
+        .catch(err => {
+            document.getElementById('stats-{{ task.id }}').innerHTML = '-';
+            document.getElementById('response-{{ task.id }}').innerHTML = '-';
+        });
+    {% endfor %}
+});
+
+// 手动执行任务
+function runTask(taskId) {
+    const btn = event.target.closest('button');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
+
+    fetch(`/task/${taskId}/run`, { method: 'POST' })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('执行完成！状态：' + data.result.status);
+                location.reload();
+            } else {
+                alert('执行失败：' + data.error);
+            }
+        })
+        .catch(err => {
+            alert('请求失败：' + err);
+        })
+        .finally(() => {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="bi bi-play-fill"></i>';
+        });
+}
+</script>
+{% endblock %}

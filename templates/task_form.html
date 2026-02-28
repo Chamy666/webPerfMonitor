@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}{{ '编辑' if task else '添加' }}任务 - 网站监控{% endblock %}
+{% block page_title %}{{ '编辑任务' if task else '添加新任务' }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-gear"></i> 任务配置
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <!-- 基本信息 -->
+                    <h6 class="mb-3"><i class="bi bi-info-circle"></i> 基本信息</h6>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="name" class="form-label">任务名称 *</label>
+                            <input type="text" class="form-control" id="name" name="name"
+                                   value="{{ task.name if task else '' }}" required
+                                   placeholder="例如：官网首页监控">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="type" class="form-label">任务类型</label>
+                            <select class="form-select" id="type" name="type">
+                                <option value="public" {{ 'selected' if task and task.task_type == 'public' else '' }}>公开页面</option>
+                                <option value="login" {{ 'selected' if task and task.task_type == 'login' else '' }}>需要登录</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="url" class="form-label">监控 URL *</label>
+                        <input type="url" class="form-control" id="url" name="url"
+                               value="{{ task.url if task else '' }}" required
+                               placeholder="https://example.com">
+                    </div>
+
+                    <!-- 登录信息 -->
+                    <div id="loginSection" {{ 'style=display:block' if task and task.task_type == 'login' else 'style=display:none' }}>
+                        <h6 class="mb-3 mt-4"><i class="bi bi-lock"></i> 登录信息</h6>
+
+                        <!-- 登录策略选择 -->
+                        <div class="mb-3">
+                            <label for="login_strategy" class="form-label">登录策略</label>
+                            <select class="form-select" id="login_strategy" name="login_strategy">
+                                <option value="">-- 自动识别 --</option>
+                                {% for strategy in login_strategies %}
+                                <option value="{{ strategy.key }}"
+                                    {{ 'selected' if task and task.login_strategy == strategy.key else '' }}>
+                                    {{ strategy.name }}
+                                    {% if strategy.url %} ({{ strategy.url }}){% endif %}
+                                </option>
+                                {% endfor %}
+                            </select>
+                            <small class="text-muted">选择与目标系统匹配的登录策略，或留空自动识别</small>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="username" class="form-label">用户名</label>
+                                <input type="text" class="form-control" id="username" name="username"
+                                       value="{{ task.username if task and task.username else '' }}"
+                                       placeholder="登录用户名">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="password" class="form-label">密码</label>
+                                <input type="password" class="form-control" id="password" name="password"
+                                       value="{{ task.password if task and task.password else '' }}"
+                                       placeholder="登录密码">
+                                <small class="text-muted">密码将加密存储</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 调度设置 -->
+                    <h6 class="mb-3 mt-4"><i class="bi bi-clock"></i> 调度设置</h6>
+                    <div class="mb-3">
+                        <label for="schedule" class="form-label">Cron 表达式</label>
+                        <input type="text" class="form-control" id="schedule" name="schedule"
+                               value="{{ task.schedule if task else '0 * * * *' }}"
+                               placeholder="0 * * * *">
+                        <small class="text-muted">
+                            格式：分 时 日 月 周
+                            <br>示例：<code>*/30 * * * *</code> 每 30 分钟 | <code>0 * * * *</code> 每小时 | <code>0 9 * * *</code> 每天 9 点
+                        </small>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="enabled" name="enabled"
+                               {{ 'checked' if task is none or task.enabled }}>
+                        <label class="form-check-label" for="enabled">启用任务</label>
+                    </div>
+
+                    <!-- 阈值设置 -->
+                    <h6 class="mb-3 mt-4"><i class="bi bi-exclamation-triangle"></i> 告警阈值</h6>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="timeout" class="form-label">超时时间（秒）</label>
+                            <input type="number" class="form-control" id="timeout" name="timeout"
+                                   value="{{ task.timeout if task else 30 }}" min="1" max="300">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="max_response_time" class="form-label">最大响应时间（秒）</label>
+                            <input type="number" class="form-control" id="max_response_time" name="max_response_time"
+                                   value="{{ task.max_response_time if task else 10 }}" min="1" max="60" step="0.1">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="consecutive_failures" class="form-label">连续失败次数告警</label>
+                        <input type="number" class="form-control" id="consecutive_failures" name="consecutive_failures"
+                               value="{{ task.consecutive_failures if task else 3 }}" min="1" max="10">
+                        <small class="text-muted">连续失败达到此次数时发送告警通知</small>
+                    </div>
+
+                    <!-- 提交按钮 -->
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <a href="/" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> 取消
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> {{ '保存修改' if task else '添加任务' }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// 切换登录信息区域显示
+document.getElementById('type').addEventListener('change', function() {
+    const loginSection = document.getElementById('loginSection');
+    loginSection.style.display = this.value === 'login' ? 'block' : 'none';
+});
+</script>
+{% endblock %}

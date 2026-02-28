@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block title %}设置 - 网站监控{% endblock %}
+{% block page_title %}系统设置{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <!-- 告警配置 -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <i class="bi bi-bell"></i> 告警通知配置
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <!-- SMTP 邮件 -->
+                    <h6 class="mb-3"><i class="bi bi-envelope"></i> SMTP 邮件通知</h6>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="smtp_enabled" name="smtp_enabled"
+                               {{ 'checked' if config.alert.smtp.enabled }}>
+                        <label class="form-check-label" for="smtp_enabled">启用邮件通知</label>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="smtp_server" class="form-label">SMTP 服务器</label>
+                            <input type="text" class="form-control" id="smtp_server" name="smtp_server"
+                                   value="{{ config.alert.smtp.server if config.alert.smtp.server else '' }}"
+                                   placeholder="smtp.example.com">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="smtp_port" class="form-label">端口</label>
+                            <input type="number" class="form-control" id="smtp_port" name="smtp_port"
+                                   value="{{ config.alert.smtp.port if config.alert.smtp.port else 587 }}"
+                                   placeholder="587">
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="smtp_username" class="form-label">用户名</label>
+                            <input type="text" class="form-control" id="smtp_username" name="smtp_username"
+                                   value="{{ config.alert.smtp.username if config.alert.smtp.username else '' }}"
+                                   placeholder="alert@example.com">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="smtp_password" class="form-label">密码</label>
+                            <input type="password" class="form-control" id="smtp_password" name="smtp_password"
+                                   placeholder="留空则不变">
+                            <small class="text-muted">仅修改时填写新密码</small>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="smtp_from" class="form-label">发件人邮箱</label>
+                            <input type="email" class="form-control" id="smtp_from" name="smtp_from"
+                                   value="{{ config.alert.smtp.from_addr if config.alert.smtp.from_addr else '' }}"
+                                   placeholder="alert@example.com">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="smtp_to" class="form-label">收件人邮箱（多个用逗号分隔）</label>
+                            <input type="text" class="form-control" id="smtp_to" name="smtp_to"
+                                   value="{{ config.alert.smtp.to_addrs|join(', ') if config.alert.smtp.to_addrs else '' }}"
+                                   placeholder="admin@example.com, user@example.com">
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- 钉钉机器人 -->
+                    <h6 class="mb-3"><i class="bi bi-chat-dots"></i> 钉钉机器人通知</h6>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="dingtalk_enabled" name="dingtalk_enabled"
+                               {{ 'checked' if config.alert.dingtalk.enabled }}>
+                        <label class="form-check-label" for="dingtalk_enabled">启用钉钉通知</label>
+                    </div>
+                    <div class="mb-3">
+                        <label for="dingtalk_webhook" class="form-label">Webhook URL</label>
+                        <input type="url" class="form-control" id="dingtalk_webhook" name="dingtalk_webhook"
+                               value="{{ config.alert.dingtalk.webhook if config.alert.dingtalk.webhook else '' }}"
+                               placeholder="https://oapi.dingtalk.com/robot/send?access_token=xxx">
+                    </div>
+                    <div class="mb-3">
+                        <label for="dingtalk_secret" class="form-label">加签密钥（可选）</label>
+                        <input type="text" class="form-control" id="dingtalk_secret" name="dingtalk_secret"
+                               value="{{ config.alert.dingtalk.secret if config.alert.dingtalk.secret else '' }}"
+                               placeholder="SECxxx">
+                        <small class="text-muted">如果钉钉机器人设置了加签，请填写此项</small>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- 企业微信机器人 -->
+                    <h6 class="mb-3"><i class="bi bi-chat-square-text"></i> 企业微信机器人通知</h6>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="wechat_enabled" name="wechat_enabled"
+                               {{ 'checked' if config.alert.wechat.enabled }}>
+                        <label class="form-check-label" for="wechat_enabled">启用企业微信通知</label>
+                    </div>
+                    <div class="mb-3">
+                        <label for="wechat_webhook" class="form-label">Webhook URL</label>
+                        <input type="url" class="form-control" id="wechat_webhook" name="wechat_webhook"
+                               value="{{ config.alert.wechat.webhook if config.alert.wechat.webhook else '' }}"
+                               placeholder="https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxx">
+                    </div>
+
+                    <!-- 提交按钮 -->
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> 保存设置
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 使用说明 -->
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-question-circle"></i> 使用说明
+            </div>
+            <div class="card-body">
+                <h6>钉钉机器人配置</h6>
+                <ol class="small">
+                    <li>在钉钉群中点击「群设置」→「智能群助手」→「添加机器人」</li>
+                    <li>选择「自定义」机器人</li>
+                    <li>复制 Webhook 地址填写到上方</li>
+                    <li>如果启用了「加签」，请将密钥填写到加签密钥栏</li>
+                </ol>
+
+                <h6 class="mt-3">企业微信机器人配置</h6>
+                <ol class="small">
+                    <li>在企业微信群中点击「···」→「添加群机器人」</li>
+                    <li>创建新机器人或选择已有机器人</li>
+                    <li>复制 Webhook 地址填写到上方</li>
+                </ol>
+
+                <h6 class="mt-3">SMTP 邮箱配置示例</h6>
+                <ul class="small">
+                    <li>QQ 邮箱：smtp.qq.com 端口 587（需要开启 SMTP 服务并获取授权码）</li>
+                    <li>163 邮箱：smtp.163.com 端口 587</li>
+                    <li>Gmail: smtp.gmail.com 端口 587（需要开启「不够安全的应用」或使用应用专用密码）</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

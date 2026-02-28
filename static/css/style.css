@@ -1,0 +1,193 @@
+/* 自定义样式 */
+
+/* 状态指示灯动画 */
+.status-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.status-indicator.success {
+    background: #1cc88a;
+    animation: pulse 2s infinite;
+}
+
+.status-indicator.failed {
+    background: #e74a3b;
+}
+
+.status-indicator.timeout {
+    background: #f6c23e;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(1.1);
+    }
+}
+
+/* 表格行状态 */
+.table-row-success {
+    border-left: 3px solid #1cc88a;
+}
+
+.table-row-failed {
+    border-left: 3px solid #e74a3b;
+}
+
+.table-row-timeout {
+    border-left: 3px solid #f6c23e;
+}
+
+/* 卡片悬停效果 */
+.card:hover {
+    box-shadow: 0 0.5rem 2rem 0 rgba(58, 59, 69, 0.2) !important;
+}
+
+/* 响应时间阈值颜色 */
+.response-ok {
+    color: #1cc88a;
+}
+
+.response-warning {
+    color: #f6c23e;
+}
+
+.response-danger {
+    color: #e74a3b;
+}
+
+/* 进度条动画 */
+.progress-bar-animated {
+    animation: progress-bar-stripes 1s linear infinite;
+}
+
+@keyframes progress-bar-stripes {
+    from {
+        background-position: 1rem 0;
+    }
+    to {
+        background-position: 0 0;
+    }
+}
+
+/* 截图预览 */
+.screenshot-preview {
+    max-width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.screenshot-preview:hover {
+    transform: scale(1.02);
+}
+
+/* 日志时间轴 */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e3e6f0;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #4e73df;
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px #4e73df;
+}
+
+.timeline-item.success::before {
+    background: #1cc88a;
+    box-shadow: 0 0 0 2px #1cc88a;
+}
+
+.timeline-item.failed::before {
+    background: #e74a3b;
+    box-shadow: 0 0 0 2px #e74a3b;
+}
+
+/* 统计数字动画 */
+.stat-number {
+    transition: all 0.3s ease;
+}
+
+.stat-number:hover {
+    transform: scale(1.1);
+}
+
+/* 加载动画 */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(78, 115, 223, 0.3);
+    border-radius: 50%;
+    border-top-color: #4e73df;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 内容差异高亮 */
+.diff-added {
+    background: rgba(28, 200, 138, 0.2);
+    text-decoration: none;
+}
+
+.diff-removed {
+    background: rgba(231, 74, 59, 0.2);
+    text-decoration: line-through;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .sidebar {
+        min-width: 70px;
+        max-width: 70px;
+    }
+    .sidebar .sidebar-brand span,
+    .sidebar .nav-link span {
+        display: none;
+    }
+    .sidebar .nav-link {
+        text-align: center;
+        padding: 1rem;
+    }
+    .sidebar .nav-link i {
+        margin-right: 0;
+        font-size: 1.2rem;
+    }
+}
