@@ -25,7 +25,7 @@ tasks:
 - enabled: true
   login_strategy: edu_platform
   name: 教育平台登录
-  password: null
+  password: a12345678-
   schedule: 0 * * * *
   thresholds:
     consecutive_failures: 3

@@ -2235,3 +2235,44 @@ Please use the Async API instead.
 2026-02-28 11:06:53,245 - apscheduler.scheduler - INFO - Added job "教育平台登录" to job store "default"
 2026-02-28 11:06:53,245 - apscheduler.scheduler - INFO - Added job "百度首页" to job store "default"
 2026-02-28 11:06:53,245 - apscheduler.scheduler - INFO - Scheduler started
+2026-02-28 11:07:44,373 - __main__ - INFO - ==================================================
+2026-02-28 11:07:44,373 - __main__ - INFO - 网站监控服务启动
+2026-02-28 11:07:44,373 - __main__ - INFO - 配置路径：E:\Python_project\webPerfMonitor\config.yaml
+2026-02-28 11:07:44,373 - __main__ - INFO - 数据库路径：E:\Python_project\webPerfMonitor\data\monitor.db
+2026-02-28 11:07:44,374 - __main__ - INFO - 截图目录：E:\Python_project\webPerfMonitor\data\screenshots
+2026-02-28 11:07:44,374 - __main__ - INFO - ==================================================
+2026-02-28 11:07:44,379 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-02-28 11:07:44,379 - __main__ - INFO - 已调度任务：教育平台登录 (Cron: 0 * * * *)
+2026-02-28 11:07:44,381 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-02-28 11:07:44,381 - __main__ - INFO - 已调度任务：百度首页 (Cron: 0 9 * * *)
+2026-02-28 11:07:44,383 - __main__ - INFO - 已加载 2 个启用状态的任务
+2026-02-28 11:07:44,384 - __main__ - INFO - 调度器启动，按 Ctrl+C 停止
+2026-02-28 11:07:44,384 - apscheduler.scheduler - INFO - Added job "教育平台登录" to job store "default"
+2026-02-28 11:07:44,384 - apscheduler.scheduler - INFO - Added job "百度首页" to job store "default"
+2026-02-28 11:07:44,384 - apscheduler.scheduler - INFO - Scheduler started
+2026-02-28 12:00:00,024 - apscheduler.executors.default - INFO - Running job "教育平台登录 (trigger: cron[month='*', day='*', day_of_week='*', hour='*', minute='0'], next run at: 2026-02-28 12:00:00 CST)" (scheduled at 2026-02-28 12:00:00+08:00)
+2026-02-28 12:00:00,041 - __main__ - INFO - 开始执行监控任务：教育平台登录 (ID: 1)
+2026-02-28 12:00:10,849 - __main__ - INFO - 任务 教育平台登录 执行完成 - 状态：success, 响应时间：1.62s, 加载时间：4.46s
+2026-02-28 12:00:10,849 - __main__ - WARNING - 任务 教育平台登录 错误：登录失败：登录后 URL 仍包含登录相关路径
+2026-02-28 12:00:10,849 - __main__ - INFO - 任务 教育平台登录 检测到内容变更
+2026-02-28 12:00:10,849 - apscheduler.executors.default - INFO - Job "教育平台登录 (trigger: cron[month='*', day='*', day_of_week='*', hour='*', minute='0'], next run at: 2026-02-28 13:00:00 CST)" executed successfully
+2026-02-28 13:00:00,017 - apscheduler.executors.default - INFO - Running job "教育平台登录 (trigger: cron[month='*', day='*', day_of_week='*', hour='*', minute='0'], next run at: 2026-02-28 14:00:00 CST)" (scheduled at 2026-02-28 13:00:00+08:00)
+2026-02-28 13:00:00,019 - __main__ - INFO - 开始执行监控任务：教育平台登录 (ID: 1)
+2026-02-28 13:00:10,061 - __main__ - INFO - 任务 教育平台登录 执行完成 - 状态：success, 响应时间：1.40s, 加载时间：4.38s
+2026-02-28 13:00:10,061 - __main__ - WARNING - 任务 教育平台登录 错误：登录失败：登录后 URL 仍包含登录相关路径
+2026-02-28 13:00:10,061 - apscheduler.executors.default - INFO - Job "教育平台登录 (trigger: cron[month='*', day='*', day_of_week='*', hour='*', minute='0'], next run at: 2026-02-28 14:00:00 CST)" executed successfully
+2026-02-28 14:00:00,013 - apscheduler.executors.default - INFO - Running job "教育平台登录 (trigger: cron[month='*', day='*', day_of_week='*', hour='*', minute='0'], next run at: 2026-02-28 15:00:00 CST)" (scheduled at 2026-02-28 14:00:00+08:00)
+2026-02-28 14:00:00,016 - __main__ - INFO - 开始执行监控任务：教育平台登录 (ID: 1)
+2026-02-28 14:00:09,464 - __main__ - INFO - 任务 教育平台登录 执行完成 - 状态：success, 响应时间：1.31s, 加载时间：4.20s
+2026-02-28 14:00:09,464 - __main__ - WARNING - 任务 教育平台登录 错误：登录失败：登录后 URL 仍包含登录相关路径
+2026-02-28 14:00:09,464 - apscheduler.executors.default - INFO - Job "教育平台登录 (trigger: cron[month='*', day='*', day_of_week='*', hour='*', minute='0'], next run at: 2026-02-28 15:00:00 CST)" executed successfully
+2026-02-28 15:00:00,011 - apscheduler.executors.default - INFO - Running job "教育平台登录 (trigger: cron[month='*', day='*', day_of_week='*', hour='*', minute='0'], next run at: 2026-02-28 16:00:00 CST)" (scheduled at 2026-02-28 15:00:00+08:00)
+2026-02-28 15:00:00,012 - __main__ - INFO - 开始执行监控任务：教育平台登录 (ID: 1)
+2026-02-28 15:00:18,236 - __main__ - INFO - 任务 教育平台登录 执行完成 - 状态：success, 响应时间：1.39s, 加载时间：4.29s
+2026-02-28 15:00:18,236 - __main__ - WARNING - 任务 教育平台登录 错误：登录失败：登录后 URL 仍包含登录相关路径
+2026-02-28 15:00:18,237 - apscheduler.executors.default - INFO - Job "教育平台登录 (trigger: cron[month='*', day='*', day_of_week='*', hour='*', minute='0'], next run at: 2026-02-28 16:00:00 CST)" executed successfully
+2026-02-28 16:00:00,008 - apscheduler.executors.default - INFO - Running job "教育平台登录 (trigger: cron[month='*', day='*', day_of_week='*', hour='*', minute='0'], next run at: 2026-02-28 17:00:00 CST)" (scheduled at 2026-02-28 16:00:00+08:00)
+2026-02-28 16:00:00,012 - __main__ - INFO - 开始执行监控任务：教育平台登录 (ID: 1)
+2026-02-28 16:00:10,211 - __main__ - INFO - 任务 教育平台登录 执行完成 - 状态：success, 响应时间：1.54s, 加载时间：4.44s
+2026-02-28 16:00:10,211 - __main__ - WARNING - 任务 教育平台登录 错误：登录失败：登录后 URL 仍包含登录相关路径
+2026-02-28 16:00:10,211 - apscheduler.executors.default - INFO - Job "教育平台登录 (trigger: cron[month='*', day='*', day_of_week='*', hour='*', minute='0'], next run at: 2026-02-28 17:00:00 CST)" executed successfully

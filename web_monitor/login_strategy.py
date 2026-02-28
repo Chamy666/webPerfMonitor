@@ -22,7 +22,7 @@ class SelectorConfig:
     """元素选择器配置"""
     username: str = 'input[type="text"]'
     password: str = 'input[type="password"]'
-    login_button: str = 'button[type="submit"]'
+    login_button: str = 'button[type="button"]'
     submit_method: str = "click"  # click 或 enter
 
 
