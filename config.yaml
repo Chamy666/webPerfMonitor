@@ -1,0 +1,48 @@
+alert:
+  dingtalk:
+    enabled: false
+    secret: ''
+    webhook: https://oapi.dingtalk.com/robot/send?access_token=YOUR_ACCESS_TOKEN
+  smtp:
+    enabled: false
+    from_addr: alert@example.com
+    password: your_password
+    port: 587
+    server: smtp.example.com
+    to_addrs:
+    - admin@example.com
+    use_tls: true
+    username: alert@example.com
+  wechat:
+    enabled: false
+    webhook: https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=YOUR_KEY
+global:
+  db_path: data/monitor.db
+  screenshot_dir: data/screenshots
+  web_host: 0.0.0.0
+  web_port: 5000
+tasks:
+- enabled: true
+  login_strategy: edu_platform
+  name: 教育平台登录
+  password: null
+  schedule: 0 * * * *
+  thresholds:
+    consecutive_failures: 3
+    max_response_time: 10.0
+  timeout: 30
+  type: login
+  url: https://xlyyplus-dev.eduer.co/dev/xlyy/#/login
+  username: zyksgly
+- enabled: true
+  login_strategy: null
+  name: 百度首页
+  password: null
+  schedule: 0 9 * * *
+  thresholds:
+    consecutive_failures: 3
+    max_response_time: 5.0
+  timeout: 10
+  type: public
+  url: https://www.baidu.com
+  username: null
