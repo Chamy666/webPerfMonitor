@@ -148,12 +148,12 @@ class WebsiteMonitor:
             username_input = None
             for selector in username_selectors:
                 try:
-                    element = page.query_selector(selector)
-                    if element and element.is_visible(timeout=1000):
-                        username_input = element
+                    locator = page.locator(selector)
+                    if locator.count() > 0 and locator.first.is_visible(timeout=1000):
+                        username_input = locator.first
                         print(f"  - 找到用户名输入框：{selector}")
                         break
-                except:
+                except Exception:
                     continue
 
             if username_input:
@@ -169,12 +169,12 @@ class WebsiteMonitor:
             password_input = None
             for selector in password_selectors:
                 try:
-                    element = page.query_selector(selector)
-                    if element and element.is_visible(timeout=1000):
-                        password_input = element
+                    locator = page.locator(selector)
+                    if locator.count() > 0 and locator.first.is_visible(timeout=1000):
+                        password_input = locator.first
                         print(f"  - 找到密码输入框：{selector}")
                         break
-                except:
+                except Exception:
                     continue
 
             if password_input:
@@ -192,13 +192,14 @@ class WebsiteMonitor:
             login_clicked = False
             for selector in login_button_selectors:
                 try:
-                    login_btn = page.query_selector(selector)
-                    if login_btn and login_btn.is_visible(timeout=1000):
+                    locator = page.locator(selector)
+                    if locator.count() > 0 and locator.first.is_visible(timeout=1000):
+                        login_btn = locator.first
                         login_btn.click()
                         login_clicked = True
                         print(f"  - 找到登录按钮：{selector}")
                         break
-                except:
+                except Exception:
                     continue
 
             if not login_clicked:
@@ -333,6 +334,8 @@ class WebsiteMonitor:
 
         screenshot_path = None
         page_text = ""
+        login_checked = False
+        login_success: Optional[bool] = None
 
         try:
             # 为每个任务创建独立的浏览器实例
@@ -365,15 +368,21 @@ class WebsiteMonitor:
             result.response_time = time.time() - nav_start
 
             # 如果是登录类型，执行自动登录
-            if task_type == "login" and username and password:
-                self._auto_login(page, username, password, strategy, timeout * 1000)
-                page.wait_for_load_state("networkidle", timeout=timeout * 1000)
+            if task_type == "login":
+                login_checked = True
+                if username and password:
+                    self._auto_login(page, username, password, strategy, timeout * 1000)
+                    page.wait_for_load_state("networkidle", timeout=timeout * 1000)
 
-                # 检查登录是否成功
-                login_success, current_url, login_error = self._check_login_success(page, strategy)
-                if not login_success:
-                    # 登录失败，记录错误但仍然继续后续流程（截图、记录日志）
-                    result.error = f"登录失败：{login_error}"
+                    # 检查登录是否成功
+                    login_success, current_url, login_error = self._check_login_success(page, strategy)
+                    if not login_success:
+                        # 登录失败，记录错误但仍然继续后续流程（截图、记录日志）
+                        result.error = f"登录失败：{login_error}"
+                else:
+                    # 登录任务未提供账号信息，视为登录失败
+                    login_success = False
+                    result.error = "登录任务未提供用户名或密码"
 
             # 等待页面完全加载
             page.wait_for_load_state("domcontentloaded")
@@ -406,13 +415,20 @@ class WebsiteMonitor:
             if previous_hash:
                 result.content_changed = result.content_hash != previous_hash
 
-            # 判断状态（仅基于 HTTP 状态码，登录错误已在上面记录）
-            if result.http_status and 200 <= result.http_status < 400:
-                result.status = "success"
-            else:
+            # 判断状态
+            # 对于登录任务，优先依据登录结果
+            if login_checked and login_success is False:
                 result.status = "failed"
                 if not result.error:
-                    result.error = f"HTTP 状态码异常：{result.http_status}"
+                    result.error = "登录失败"
+            else:
+                # 其他情况基于 HTTP 状态码
+                if result.http_status and 200 <= result.http_status < 400:
+                    result.status = "success"
+                else:
+                    result.status = "failed"
+                    if not result.error:
+                        result.error = f"HTTP 状态码异常：{result.http_status}"
 
             context.close()
             browser.close()

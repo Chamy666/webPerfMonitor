@@ -20,9 +20,9 @@ class LoginStrategyType(Enum):
 @dataclass
 class SelectorConfig:
     """元素选择器配置"""
-    username: str = 'input[type="text"]'
-    password: str = 'input[type="password"]'
-    login_button: str = 'button[type="button"]'
+    username: str = 'input[placeholder="用户名"]'
+    password: str = 'input[placeholder="密码"]'
+    login_button: str = 'button[text="登录"]'
     submit_method: str = "click"  # click 或 enter
 
 

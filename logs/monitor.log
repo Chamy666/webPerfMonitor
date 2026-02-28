@@ -2276,3 +2276,73 @@ Please use the Async API instead.
 2026-02-28 16:00:10,211 - __main__ - INFO - 任务 教育平台登录 执行完成 - 状态：success, 响应时间：1.54s, 加载时间：4.44s
 2026-02-28 16:00:10,211 - __main__ - WARNING - 任务 教育平台登录 错误：登录失败：登录后 URL 仍包含登录相关路径
 2026-02-28 16:00:10,211 - apscheduler.executors.default - INFO - Job "教育平台登录 (trigger: cron[month='*', day='*', day_of_week='*', hour='*', minute='0'], next run at: 2026-02-28 17:00:00 CST)" executed successfully
+2026-02-28 16:01:42,975 - __main__ - INFO - ==================================================
+2026-02-28 16:01:42,975 - __main__ - INFO - 网站监控服务启动
+2026-02-28 16:01:42,975 - __main__ - INFO - 配置路径：E:\Python_project\webPerfMonitor\config.yaml
+2026-02-28 16:01:42,976 - __main__ - INFO - 数据库路径：E:\Python_project\webPerfMonitor\data\monitor.db
+2026-02-28 16:01:42,976 - __main__ - INFO - 截图目录：E:\Python_project\webPerfMonitor\data\screenshots
+2026-02-28 16:01:42,976 - __main__ - INFO - ==================================================
+2026-02-28 16:01:42,981 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-02-28 16:01:42,981 - __main__ - INFO - 已调度任务：教育平台登录 (Cron: 0 * * * *)
+2026-02-28 16:01:43,276 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-02-28 16:01:43,276 - __main__ - INFO - 已调度任务：百度首页 (Cron: 0 9 * * *)
+2026-02-28 16:01:43,278 - __main__ - INFO - 已加载 2 个启用状态的任务
+2026-02-28 16:01:43,278 - __main__ - INFO - 调度器启动，按 Ctrl+C 停止
+2026-02-28 16:01:43,279 - apscheduler.scheduler - INFO - Added job "教育平台登录" to job store "default"
+2026-02-28 16:01:43,279 - apscheduler.scheduler - INFO - Added job "百度首页" to job store "default"
+2026-02-28 16:01:43,279 - apscheduler.scheduler - INFO - Scheduler started
+2026-02-28 17:00:00,004 - apscheduler.executors.default - INFO - Running job "教育平台登录 (trigger: cron[month='*', day='*', day_of_week='*', hour='*', minute='0'], next run at: 2026-02-28 18:00:00 CST)" (scheduled at 2026-02-28 17:00:00+08:00)
+2026-02-28 17:00:00,024 - __main__ - INFO - 开始执行监控任务：教育平台登录 (ID: 1)
+2026-02-28 17:00:13,599 - __main__ - INFO - 任务 教育平台登录 执行完成 - 状态：success, 响应时间：1.48s, 加载时间：4.52s
+2026-02-28 17:00:13,599 - __main__ - WARNING - 任务 教育平台登录 错误：登录失败：登录后 URL 仍包含登录相关路径
+2026-02-28 17:00:13,600 - apscheduler.executors.default - INFO - Job "教育平台登录 (trigger: cron[month='*', day='*', day_of_week='*', hour='*', minute='0'], next run at: 2026-02-28 18:00:00 CST)" executed successfully
+2026-02-28 17:41:03,753 - __main__ - INFO - ==================================================
+2026-02-28 17:41:03,753 - __main__ - INFO - 网站监控服务启动
+2026-02-28 17:41:03,753 - __main__ - INFO - 配置路径：E:\Python_project\webPerfMonitor\config.yaml
+2026-02-28 17:41:03,753 - __main__ - INFO - 数据库路径：E:\Python_project\webPerfMonitor\data\monitor.db
+2026-02-28 17:41:03,754 - __main__ - INFO - 截图目录：E:\Python_project\webPerfMonitor\data\screenshots
+2026-02-28 17:41:03,754 - __main__ - INFO - ==================================================
+2026-02-28 17:41:03,759 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-02-28 17:41:03,759 - __main__ - INFO - 已调度任务：教育平台登录 (Cron: 0 * * * *)
+2026-02-28 17:41:04,186 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-02-28 17:41:04,186 - __main__ - INFO - 已调度任务：百度首页 (Cron: 0 9 * * *)
+2026-02-28 17:41:04,189 - __main__ - INFO - 已加载 2 个启用状态的任务
+2026-02-28 17:41:04,189 - __main__ - INFO - 调度器启动，按 Ctrl+C 停止
+2026-02-28 17:41:04,189 - apscheduler.scheduler - INFO - Added job "教育平台登录" to job store "default"
+2026-02-28 17:41:04,189 - apscheduler.scheduler - INFO - Added job "百度首页" to job store "default"
+2026-02-28 17:41:04,189 - apscheduler.scheduler - INFO - Scheduler started
+2026-02-28 17:44:17,656 - __main__ - INFO - ==================================================
+2026-02-28 17:44:17,656 - __main__ - INFO - 网站监控服务启动
+2026-02-28 17:44:17,656 - __main__ - INFO - 配置路径：E:\Python_project\webPerfMonitor\config.yaml
+2026-02-28 17:44:17,656 - __main__ - INFO - 数据库路径：E:\Python_project\webPerfMonitor\data\monitor.db
+2026-02-28 17:44:17,656 - __main__ - INFO - 截图目录：E:\Python_project\webPerfMonitor\data\screenshots
+2026-02-28 17:44:17,657 - __main__ - INFO - ==================================================
+2026-02-28 17:44:17,662 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-02-28 17:44:17,662 - __main__ - INFO - 已调度任务：教育平台登录 (Cron: 0 * * * *)
+2026-02-28 17:44:17,755 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-02-28 17:44:17,755 - __main__ - INFO - 已调度任务：百度首页 (Cron: 0 9 * * *)
+2026-02-28 17:44:17,758 - __main__ - INFO - 已加载 2 个启用状态的任务
+2026-02-28 17:44:17,759 - __main__ - INFO - 调度器启动，按 Ctrl+C 停止
+2026-02-28 17:44:17,759 - apscheduler.scheduler - INFO - Added job "教育平台登录" to job store "default"
+2026-02-28 17:44:17,759 - apscheduler.scheduler - INFO - Added job "百度首页" to job store "default"
+2026-02-28 17:44:17,759 - apscheduler.scheduler - INFO - Scheduler started
+2026-02-28 17:56:15,559 - __main__ - INFO - ==================================================
+2026-02-28 17:56:15,559 - __main__ - INFO - 网站监控服务启动
+2026-02-28 17:56:15,559 - __main__ - INFO - 配置路径：E:\Python_project\webPerfMonitor\config.yaml
+2026-02-28 17:56:15,560 - __main__ - INFO - 数据库路径：E:\Python_project\webPerfMonitor\data\monitor.db
+2026-02-28 17:56:15,560 - __main__ - INFO - 截图目录：E:\Python_project\webPerfMonitor\data\screenshots
+2026-02-28 17:56:15,560 - __main__ - INFO - ==================================================
+2026-02-28 17:56:15,566 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-02-28 17:56:15,566 - __main__ - INFO - 已调度任务：教育平台登录 (Cron: 0 * * * *)
+2026-02-28 17:56:16,114 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-02-28 17:56:16,114 - __main__ - INFO - 已调度任务：百度首页 (Cron: 0 9 * * *)
+2026-02-28 17:56:16,117 - __main__ - INFO - 已加载 2 个启用状态的任务
+2026-02-28 17:56:16,117 - __main__ - INFO - 调度器启动，按 Ctrl+C 停止
+2026-02-28 17:56:16,117 - apscheduler.scheduler - INFO - Added job "教育平台登录" to job store "default"
+2026-02-28 17:56:16,117 - apscheduler.scheduler - INFO - Added job "百度首页" to job store "default"
+2026-02-28 17:56:16,117 - apscheduler.scheduler - INFO - Scheduler started
+2026-02-28 18:00:00,019 - apscheduler.executors.default - INFO - Running job "教育平台登录 (trigger: cron[month='*', day='*', day_of_week='*', hour='*', minute='0'], next run at: 2026-02-28 19:00:00 CST)" (scheduled at 2026-02-28 18:00:00+08:00)
+2026-02-28 18:00:00,042 - __main__ - INFO - 开始执行监控任务：教育平台登录 (ID: 1)
+2026-02-28 18:00:09,555 - __main__ - INFO - 任务 教育平台登录 执行完成 - 状态：failed, 响应时间：1.33s, 加载时间：4.56s
+2026-02-28 18:00:09,555 - __main__ - WARNING - 任务 教育平台登录 错误：登录失败：登录后 URL 仍包含登录相关路径
+2026-02-28 18:00:09,556 - apscheduler.executors.default - INFO - Job "教育平台登录 (trigger: cron[month='*', day='*', day_of_week='*', hour='*', minute='0'], next run at: 2026-02-28 19:00:00 CST)" executed successfully
